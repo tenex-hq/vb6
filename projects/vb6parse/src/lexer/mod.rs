@@ -1058,7 +1058,11 @@ fn take_keyword<'a>(input: &mut SourceStream<'a>) -> Option<TextTokenTuple<'a>> 
 
     let identifier_text = input.take_ascii_underscore_alphanumerics()?;
 
-    if identifier_text.len() > MAX_KEYWORD_LEN {
+    // Keywords are ASCII. A letter outside ASCII right after the ASCII run
+    // makes the whole word an identifier, as in `Endé`.
+    let continues_as_identifier = next_character(input).is_some_and(is_non_ascii_letter);
+
+    if continues_as_identifier || identifier_text.len() > MAX_KEYWORD_LEN {
         input.offset = start_offset;
         return None;
     }
@@ -1246,13 +1250,41 @@ pub fn take_matching_text<'a>(
 /// `Some()` with a tuple containing the matched identifier text and its corresponding VB6 token
 /// if an identifier is found at the current position in the stream; otherwise, `None`.
 fn take_variable_name<'a>(input: &mut SourceStream<'a>) -> Option<TextTokenTuple<'a>> {
-    if input.peek(1)?.chars().next()?.is_ascii_alphabetic() {
-        let variable_text = input.take_ascii_underscore_alphanumerics()?;
+    // `peek(1)` reads one byte, which is only part of a letter such as `Ü`.
+    let first = next_character(input)?;
+
+    if first.is_ascii_alphabetic() || is_non_ascii_letter(first) {
+        let variable_text = input.take_until_lambda(
+            |character| {
+                !(character.is_ascii_alphanumeric()
+                    || character == '_'
+                    || is_non_ascii_letter(character))
+            },
+            false,
+        )?;
 
         return Some((variable_text, Token::Identifier));
     }
 
     None
+}
+
+/// The next whole character in the stream, which can be more than one byte.
+fn next_character(input: &SourceStream<'_>) -> Option<char> {
+    input.contents.get(input.offset()..)?.chars().next()
+}
+
+/// Whether `character` is a letter outside ASCII that VB6 accepts in an
+/// identifier.
+///
+/// VB6 takes identifier letters from the ANSI code page of the machine the
+/// code was written on, so a German module has names like `Größe`. Source is
+/// decoded as Windows-1252 before it reaches the lexer, which turns those
+/// letters into their Unicode equivalents (`ä` is U+00E4), so a Unicode letter
+/// check covers them. Symbols from the same code page such as `€`, `§` or `©`
+/// are not letters and stay outside identifiers.
+fn is_non_ascii_letter(character: char) -> bool {
+    !character.is_ascii() && character.is_alphabetic()
 }
 
 #[cfg(test)]
@@ -2359,7 +2391,9 @@ Attribute VB_Exposed = False
     /// tokenizing carries on afterwards.
     #[test]
     fn multibyte_character_is_reported_whole() {
-        let mut input = SourceStream::new("", "x = ñ + 1");
+        // `€` is in Windows-1252 but is not a letter, so it cannot be part of
+        // an identifier.
+        let mut input = SourceStream::new("", "x = € + 1");
         let (tokens_opt, failures) = tokenize(&mut input).unpack();
 
         let tokens = tokens_opt.expect("Expected tokens");
@@ -2381,6 +2415,60 @@ Attribute VB_Exposed = False
 
             assert!(tokens_opt.is_some(), "{content}");
             assert!(failures.is_empty(), "{content}: {failures:?}");
+        }
+    }
+
+    fn identifier_tokens(content: &str) -> Vec<&str> {
+        let mut input = SourceStream::new("", content);
+        let (tokens_opt, failures) = tokenize(&mut input).unpack();
+
+        assert!(failures.is_empty(), "{content}: {failures:?}");
+
+        tokens_opt
+            .expect("Expected tokens")
+            .filter(|(_, token)| *token == Token::Identifier)
+            .map(|(text, _)| text)
+            .collect()
+    }
+
+    /// VB6 takes identifiers from the letters of the ANSI code page, so
+    /// German, French or Spanish code uses accented names. The source is
+    /// decoded as Windows-1252, so those letters reach the lexer as Unicode
+    /// letters and belong in the identifier.
+    #[test]
+    fn identifier_with_letters_outside_ascii() {
+        assert_eq!(identifier_tokens("Dim Größe As Double"), vec!["Größe"]);
+        assert_eq!(
+            identifier_tokens("Sub DateiLöschen()"),
+            vec!["DateiLöschen"]
+        );
+        assert_eq!(
+            identifier_tokens("façade_1 = año + Œuvre"),
+            vec!["façade_1", "año", "Œuvre"]
+        );
+    }
+
+    #[test]
+    fn identifier_starting_with_a_letter_outside_ascii() {
+        assert_eq!(identifier_tokens("Übersicht = 1"), vec!["Übersicht"]);
+    }
+
+    /// A keyword followed by a letter outside ASCII is the start of a longer
+    /// identifier, not the keyword.
+    #[test]
+    fn keyword_followed_by_a_letter_outside_ascii_is_an_identifier() {
+        assert_eq!(identifier_tokens("Endé = 1"), vec!["Endé"]);
+        assert_eq!(identifier_tokens("Dimß = 1"), vec!["Dimß"]);
+    }
+
+    /// Characters outside ASCII that are not letters are still rejected.
+    #[test]
+    fn symbol_outside_ascii_is_still_unknown() {
+        for content in ["x = a§b", "x = ©", "x = 1 ± 2"] {
+            let mut input = SourceStream::new("", content);
+            let (_tokens_opt, failures) = tokenize(&mut input).unpack();
+
+            assert_eq!(failures.len(), 1, "{content}: {failures:?}");
         }
     }
 }

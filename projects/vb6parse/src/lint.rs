@@ -17,8 +17,8 @@
 //! assert_eq!(found[0].code, "N001");
 //! ```
 
-use crate::ConcreteSyntaxTree;
-use crate::errors::{ErrorKind, LexerError};
+use crate::io::SourceStream;
+use crate::lexer::{Token, tokenize};
 
 /// Whether a rule's finding can be corrected mechanically.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -223,60 +223,44 @@ fn trailing_whitespace(source: &str) -> Vec<Diagnostic> {
 ///
 /// # Design
 ///
-/// The rule cannot match "an `Identifier` token holding a non-ASCII character".
-/// The lexer takes identifiers with `take_ascii_underscore_alphanumerics` and
-/// stops at the first byte outside ASCII, so `A\u{f1}adir` never becomes one
-/// token; the stray character reaches the tokenizer's fallback, which records
-/// an `UnknownToken` failure and pushes no token at all. The character is
-/// therefore absent from the CST, and the failure list is the only place it
-/// appears.
+/// The lexer takes letters outside ASCII into identifiers, so `A\u{f1}adir`
+/// is one `Identifier` token and the rule looks for identifier tokens that
+/// hold a character outside ASCII. It reports the column of the first such
+/// character, once per identifier.
 ///
-/// That is also what makes the rule precise: comments and string literals are
-/// consumed whole by their own branches, so an accent inside product text
-/// never reaches the fallback and never shows up here.
-///
-/// One accented name produces one failure per character; the rule collapses
-/// adjacent failures on the same line into a single diagnostic to report the
-/// name once rather than once per accent.
+/// Comments and string literals are consumed whole by their own branches of
+/// the lexer, so an accent inside product text never becomes part of an
+/// identifier and never shows up here.
 fn non_ascii_in_code(source: &str) -> Vec<Diagnostic> {
-    let (_cst_opt, failures) = ConcreteSyntaxTree::from_text("lint_input", source).unpack();
+    let mut stream = SourceStream::new("lint_input", source);
+    let (tokens_opt, _failures) = tokenize(&mut stream).unpack();
+    let Some(tokens) = tokens_opt else {
+        return Vec::new();
+    };
 
     let line_starts = line_starts(source);
     let continued_comment = continued_comment_lines(source);
     let mut found: Vec<Diagnostic> = Vec::new();
 
-    for failure in failures {
-        let ErrorKind::Lexer(LexerError::UnknownToken { token }) = failure.kind.as_ref() else {
-            continue;
-        };
-
-        if token.is_ascii() {
+    for (text, token) in tokens {
+        if token != Token::Identifier || text.is_ascii() {
             continue;
         }
 
-        // The failure is recorded after the character has been consumed, so
-        // step back over it to point at the character itself.
-        let offset = (failure.error_offset as usize)
-            .min(source.len())
-            .saturating_sub(token.len());
-        let (line, column) = position(&line_starts, source, offset);
+        // Every token is a slice of `source`, so its address gives its offset.
+        let token_offset = text.as_ptr() as usize - source.as_ptr() as usize;
+        let Some((index, character)) = text.char_indices().find(|(_, c)| !c.is_ascii()) else {
+            continue;
+        };
+        let (line, column) = position(&line_starts, source, token_offset + index);
 
         if continued_comment.contains(&line) {
             continue;
         }
 
-        // One accented name produces one failure per character; report the
-        // name once rather than once per accent.
-        if found
-            .last()
-            .is_some_and(|previous| previous.line == line && column <= previous.column + 2)
-        {
-            continue;
-        }
-
         found.push(Diagnostic {
             code: "N001",
-            message: format!("identifier contains a character outside ASCII: {token}"),
+            message: format!("identifier contains a character outside ASCII: {character}"),
             line,
             column,
             fixability: Fixability::None,
