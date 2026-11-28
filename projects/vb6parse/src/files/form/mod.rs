@@ -421,6 +421,7 @@ End
             if let crate::language::ControlKind::Custom {
                 properties,
                 property_groups,
+                ..
             } = form.controls[0].kind()
             {
                 assert_eq!(properties.len(), 9);

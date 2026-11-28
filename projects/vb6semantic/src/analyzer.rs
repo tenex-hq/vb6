@@ -1269,18 +1269,8 @@ impl SemanticAnalyzer {
         }
 
         // Recursively register controls nested inside containers
-        match control.kind() {
-            vb6parse::language::ControlKind::Frame { controls, .. } => {
-                for child in controls {
-                    self.register_control(child)?;
-                }
-            }
-            vb6parse::language::ControlKind::PictureBox { controls, .. } => {
-                for child in controls {
-                    self.register_control(child)?;
-                }
-            }
-            _ => {}
+        for child in control.kind().children().into_iter().flatten() {
+            self.register_control(child)?;
         }
         Ok(())
     }

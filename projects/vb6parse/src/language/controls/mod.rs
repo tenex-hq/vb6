@@ -1365,6 +1365,12 @@ pub enum ControlKind {
         properties: CustomControlProperties,
         /// The property groups of the custom control.
         property_groups: Vec<PropertyGroup>,
+        /// The child controls of the custom control.
+        ///
+        /// `ActiveX` controls can be containers. A tab control, a toolbar or a
+        /// third-party panel holds its children in nested `Begin ... End`
+        /// blocks, the same way a frame does.
+        controls: Vec<Control>,
     },
 }
 
@@ -1414,11 +1420,14 @@ impl ControlKind {
     /// # Returns
     ///
     /// Returns `true` if the control kind can contain child controls, otherwise `false`.
+    ///
+    /// Custom (`ActiveX`) controls count as containers: whether one accepts
+    /// children is decided by the control itself, not by VB6.
     #[must_use]
     pub fn can_contain_children(&self) -> bool {
         matches!(
             self,
-            ControlKind::Frame { .. } | ControlKind::PictureBox { .. }
+            ControlKind::Frame { .. } | ControlKind::PictureBox { .. } | ControlKind::Custom { .. }
         )
     }
 
@@ -1458,7 +1467,8 @@ impl ControlKind {
         matches!(
             self,
             ControlKind::Frame { controls, .. } |
-            ControlKind::PictureBox { controls, .. } if !controls.is_empty()
+            ControlKind::PictureBox { controls, .. } |
+            ControlKind::Custom { controls, .. } if !controls.is_empty()
         )
     }
 
@@ -1492,9 +1502,9 @@ impl ControlKind {
     #[must_use]
     pub fn children(&self) -> Option<impl Iterator<Item = &Control>> {
         match self {
-            ControlKind::Frame { controls, .. } | ControlKind::PictureBox { controls, .. } => {
-                Some(controls.iter())
-            }
+            ControlKind::Frame { controls, .. }
+            | ControlKind::PictureBox { controls, .. }
+            | ControlKind::Custom { controls, .. } => Some(controls.iter()),
             _ => None,
         }
     }

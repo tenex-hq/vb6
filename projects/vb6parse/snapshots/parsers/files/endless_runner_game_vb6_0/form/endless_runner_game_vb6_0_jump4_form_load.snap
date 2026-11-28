@@ -1419,6 +1419,7 @@ form:
                 volume: "50"
                 windowlessVideo: "0"
             property_groups: []
+            controls: []
       - name: Shape1
         tag: ""
         index: 0

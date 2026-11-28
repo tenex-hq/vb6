@@ -404,6 +404,7 @@ form:
                 Version: "393216"
                 Width: "14175"
             property_groups: []
+            controls: []
       - name: OpenRoom_Frame
         tag: ""
         index: 0

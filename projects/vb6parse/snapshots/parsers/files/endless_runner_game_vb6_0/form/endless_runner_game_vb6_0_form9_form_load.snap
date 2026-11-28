@@ -92,6 +92,7 @@ form:
                 Version: "327682"
                 Width: "13695"
             property_groups: []
+            controls: []
       - name: Timer1
         tag: ""
         index: 0

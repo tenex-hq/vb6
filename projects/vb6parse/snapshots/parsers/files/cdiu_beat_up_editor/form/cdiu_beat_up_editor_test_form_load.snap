@@ -295,6 +295,7 @@ form:
                         Version: "393216"
                         Width: "4215"
                     property_groups: []
+                    controls: []
               - name: noteSpeed
                 tag: ""
                 index: 0
@@ -318,6 +319,7 @@ form:
                         Version: "393216"
                         Width: "375"
                     property_groups: []
+                    controls: []
               - name: sldSpeed
                 tag: ""
                 index: 0
@@ -341,6 +343,7 @@ form:
                         Version: "393216"
                         Width: "375"
                     property_groups: []
+                    controls: []
               - name: Button
                 tag: ""
                 index: 3

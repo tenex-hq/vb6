@@ -1653,6 +1653,7 @@ impl<'a> Parser<'a> {
             _ => ControlKind::Custom {
                 properties: properties.into(),
                 property_groups,
+                controls: child_controls,
             },
         }
     }

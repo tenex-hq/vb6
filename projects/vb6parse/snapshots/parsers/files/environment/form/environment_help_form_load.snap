@@ -111,6 +111,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "700"
+            controls: []
     menus: []
 objects: []
 version:

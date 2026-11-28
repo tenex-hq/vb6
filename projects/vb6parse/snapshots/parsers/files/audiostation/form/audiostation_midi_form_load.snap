@@ -252,6 +252,7 @@ form:
                 Version: "327682"
                 Width: "1455"
             property_groups: []
+            controls: []
       - name: CommandIndicatorPeak
         tag: ""
         index: 0
@@ -312,6 +313,7 @@ form:
                 Version: "327682"
                 Width: "3135"
             property_groups: []
+            controls: []
       - name: MIDIFile1
         tag: ""
         index: 0
@@ -327,6 +329,7 @@ form:
                 Top: "2340"
                 Version: "65538"
             property_groups: []
+            controls: []
       - name: MIDIOutput1
         tag: ""
         index: 0
@@ -341,6 +344,7 @@ form:
                 Top: "2340"
                 Version: "131073"
             property_groups: []
+            controls: []
       - name: TimerProgressBar
         tag: ""
         index: 0
@@ -1538,6 +1542,7 @@ form:
                 Top: "2340"
                 Version: "393216"
             property_groups: []
+            controls: []
       - name: LabelTrackName
         tag: ""
         index: 0

@@ -93,6 +93,7 @@ form:
                 Version: "393216"
                 Width: "6615"
             property_groups: []
+            controls: []
     menus: []
 objects:
   - uuid: 831fdd16-0c5c-11d2-a9fc-0000f8754da1

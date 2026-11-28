@@ -439,6 +439,7 @@ form:
                 VolumeLeft: "65535"
                 VolumeRight: "65535"
             property_groups: []
+            controls: []
       - name: Label5
         tag: ""
         index: 0
@@ -682,6 +683,7 @@ form:
                 Top: "840"
                 Width: "8955"
             property_groups: []
+            controls: []
       - name: AlphaImgCtl1
         tag: ""
         index: 0
@@ -699,6 +701,7 @@ form:
                 Top: "0"
                 Width: "9780"
             property_groups: []
+            controls: []
     menus: []
 objects:
   - uuid: 852e65ad-72f8-11cf-840e-444553540000

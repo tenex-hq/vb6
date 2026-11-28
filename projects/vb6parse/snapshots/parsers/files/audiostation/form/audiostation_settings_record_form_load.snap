@@ -684,6 +684,7 @@ form:
                             Left: "0"
                           Weight:
                             Left: "400"
+                    controls: []
               - name: Checkbox_ShowSpectrum
                 tag: ""
                 index: 0
@@ -821,6 +822,7 @@ form:
                             Left: "0"
                           Weight:
                             Left: "400"
+                    controls: []
               - name: Label7
                 tag: ""
                 index: 0
@@ -1096,6 +1098,7 @@ form:
                 Top: "5760"
                 Width: "1095"
             property_groups: []
+            controls: []
       - name: Button_Save
         tag: ""
         index: 0
@@ -1113,6 +1116,7 @@ form:
                 Top: "5760"
                 Width: "1095"
             property_groups: []
+            controls: []
     menus: []
 objects: []
 version:

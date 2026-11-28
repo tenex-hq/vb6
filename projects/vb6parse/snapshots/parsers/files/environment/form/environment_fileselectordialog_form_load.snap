@@ -118,6 +118,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "700"
+            controls: []
       - name: gList2
         tag: ""
         index: 0
@@ -157,6 +158,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "400"
+            controls: []
       - name: glist3
         tag: ""
         index: 0
@@ -195,6 +197,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "700"
+            controls: []
     menus: []
 objects: []
 version:
