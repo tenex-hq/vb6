@@ -76,7 +76,7 @@ use crate::language::controls::{
 };
 
 // Re-export form root types at the controls module level
-pub use form_root::{Form, FormRoot, MDIForm};
+pub use form_root::{Form, FormRoot, MDIForm, PropertyPage, UserControl};
 
 /// The `Font` defines the characteristics of the text used by a control or form.
 ///

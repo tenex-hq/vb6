@@ -1,25 +1,28 @@
 //! Top-level form root types for VB6 form files.
 //!
-//! This module defines the type-safe representation of form file roots.
-//! VB6 form files (`.frm`, `.ctl`, `.dob`) must have either a `VB.Form` or
-//! `VB.MDIForm` at the top level - it's not possible to have any other control
-//! type as the root element.
+//! This module defines the type-safe representation of designer file roots.
+//! A form file (`.frm`) has a `VB.Form` or `VB.MDIForm` at the top level, a
+//! user control (`.ctl`) has a `VB.UserControl` and a property page (`.pag`)
+//! has a `VB.PropertyPage`.
 //!
-//! The [`FormRoot`] enum enforces this constraint at the type level, preventing
-//! invalid states from being representable in the API.
+//! The [`FormRoot`] enum lists these root kinds, so a caller can tell them
+//! apart and still reach the name, controls and menus of any of them.
 
 use std::fmt::{Display, Formatter};
 
 use serde::Serialize;
 
+use super::custom::CustomControlProperties;
 use super::form::FormProperties;
 use super::mdiform::MDIFormProperties;
 use super::{Control, MenuControl};
+use crate::files::common::PropertyGroup;
 
-/// Top-level form root - can only be a `Form` or `MDIForm`.
+/// Top-level root of a designer file.
 ///
-/// This enum enforces the VB6 constraint that form files must have either
-/// a standard `VB.Form` or a `VB.MDIForm` as the top-level element.
+/// A form file has a standard `VB.Form` or a `VB.MDIForm` as the top-level
+/// element. A user control file (`.ctl`) has a `VB.UserControl` and a
+/// property page file (`.pag`) has a `VB.PropertyPage`.
 ///
 /// # Examples
 ///
@@ -43,7 +46,7 @@ use super::{Control, MenuControl};
 ///         assert_eq!(form.name, "Form1");
 ///         assert_eq!(form.properties.caption, "Hello World");
 ///     }
-///     FormRoot::MDIForm(_) => panic!("Expected a Form, not an MDIForm"),
+///     _ => panic!("Expected a Form"),
 /// }
 /// ```
 #[derive(Debug, PartialEq, Clone, Serialize)]
@@ -52,6 +55,10 @@ pub enum FormRoot {
     Form(Form),
     /// Multi-Document Interface Form
     MDIForm(MDIForm),
+    /// User control (`VB.UserControl`, from a `.ctl` file)
+    UserControl(UserControl),
+    /// Property page (`VB.PropertyPage`, from a `.pag` file)
+    PropertyPage(PropertyPage),
 }
 
 impl FormRoot {
@@ -84,6 +91,8 @@ impl FormRoot {
         match self {
             FormRoot::Form(f) => &f.name,
             FormRoot::MDIForm(m) => &m.name,
+            FormRoot::UserControl(u) => &u.name,
+            FormRoot::PropertyPage(p) => &p.name,
         }
     }
 
@@ -97,6 +106,8 @@ impl FormRoot {
         match self {
             FormRoot::Form(f) => &mut f.name,
             FormRoot::MDIForm(m) => &mut m.name,
+            FormRoot::UserControl(u) => &mut u.name,
+            FormRoot::PropertyPage(p) => &mut p.name,
         }
     }
 
@@ -110,6 +121,8 @@ impl FormRoot {
         match self {
             FormRoot::Form(f) => &f.controls,
             FormRoot::MDIForm(m) => &m.controls,
+            FormRoot::UserControl(u) => &u.controls,
+            FormRoot::PropertyPage(p) => &p.controls,
         }
     }
 
@@ -123,6 +136,8 @@ impl FormRoot {
         match self {
             FormRoot::Form(f) => &mut f.controls,
             FormRoot::MDIForm(m) => &mut m.controls,
+            FormRoot::UserControl(u) => &mut u.controls,
+            FormRoot::PropertyPage(p) => &mut p.controls,
         }
     }
 
@@ -136,6 +151,8 @@ impl FormRoot {
         match self {
             FormRoot::Form(f) => &f.menus,
             FormRoot::MDIForm(m) => &m.menus,
+            FormRoot::UserControl(u) => &u.menus,
+            FormRoot::PropertyPage(p) => &p.menus,
         }
     }
 
@@ -178,6 +195,26 @@ impl FormRoot {
     pub fn is_mdi_form(&self) -> bool {
         matches!(self, FormRoot::MDIForm(_))
     }
+
+    /// Check if this is a `UserControl`.
+    ///
+    /// # Returns
+    ///
+    /// `true` if this is a `FormRoot::UserControl`, `false` otherwise.
+    #[must_use]
+    pub fn is_user_control(&self) -> bool {
+        matches!(self, FormRoot::UserControl(_))
+    }
+
+    /// Check if this is a `PropertyPage`.
+    ///
+    /// # Returns
+    ///
+    /// `true` if this is a `FormRoot::PropertyPage`, `false` otherwise.
+    #[must_use]
+    pub fn is_property_page(&self) -> bool {
+        matches!(self, FormRoot::PropertyPage(_))
+    }
 }
 
 impl Display for FormRoot {
@@ -185,6 +222,12 @@ impl Display for FormRoot {
         match self {
             FormRoot::Form(form) => write!(f, "Form: {}", form.name),
             FormRoot::MDIForm(mdi_form) => write!(f, "MDIForm: {}", mdi_form.name),
+            FormRoot::UserControl(user_control) => {
+                write!(f, "UserControl: {}", user_control.name)
+            }
+            FormRoot::PropertyPage(property_page) => {
+                write!(f, "PropertyPage: {}", property_page.name)
+            }
         }
     }
 }
@@ -284,6 +327,74 @@ impl Display for MDIForm {
         write!(
             f,
             "MDIForm: {} ({} controls, {} menus)",
+            self.name,
+            self.controls.len(),
+            self.menus.len()
+        )
+    }
+}
+
+/// A VB6 user control (`VB.UserControl`, the root of a `.ctl` file) with its controls.
+///
+/// The properties of the root are kept as raw name and value pairs, like
+/// those of a [`ControlKind::Custom`](super::ControlKind::Custom) control.
+#[derive(Debug, PartialEq, Clone, Serialize)]
+pub struct UserControl {
+    /// Name (from the `Begin` statement).
+    pub name: String,
+    /// Tag value.
+    pub tag: String,
+    /// Index (typically 0).
+    pub index: i32,
+    /// Properties of the root, by name.
+    pub properties: CustomControlProperties,
+    /// Property groups (`BeginProperty ... EndProperty`) of the root.
+    pub property_groups: Vec<PropertyGroup>,
+    /// Child controls.
+    pub controls: Vec<Control>,
+    /// Menus.
+    pub menus: Vec<MenuControl>,
+}
+
+impl Display for UserControl {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "UserControl: {} ({} controls, {} menus)",
+            self.name,
+            self.controls.len(),
+            self.menus.len()
+        )
+    }
+}
+
+/// A VB6 property page (`VB.PropertyPage`, the root of a `.pag` file) with its controls.
+///
+/// The properties of the root are kept as raw name and value pairs, like
+/// those of a [`ControlKind::Custom`](super::ControlKind::Custom) control.
+#[derive(Debug, PartialEq, Clone, Serialize)]
+pub struct PropertyPage {
+    /// Name (from the `Begin` statement).
+    pub name: String,
+    /// Tag value.
+    pub tag: String,
+    /// Index (typically 0).
+    pub index: i32,
+    /// Properties of the root, by name.
+    pub properties: CustomControlProperties,
+    /// Property groups (`BeginProperty ... EndProperty`) of the root.
+    pub property_groups: Vec<PropertyGroup>,
+    /// Child controls.
+    pub controls: Vec<Control>,
+    /// Menus.
+    pub menus: Vec<MenuControl>,
+}
+
+impl Display for PropertyPage {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "PropertyPage: {} ({} controls, {} menus)",
             self.name,
             self.controls.len(),
             self.menus.len()
