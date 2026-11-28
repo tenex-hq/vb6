@@ -149,17 +149,8 @@ impl LoadedForm {
         // Collect all control names recursively (including nested in containers)
         let all_control_names: Vec<String> = {
             let mut names = Vec::new();
-            match &self.parsed.form {
-                vb6parse::language::FormRoot::Form(form) => {
-                    for ctrl in &form.controls {
-                        collect_control_names(ctrl, &mut names);
-                    }
-                }
-                vb6parse::language::FormRoot::MDIForm(mdi) => {
-                    for ctrl in &mdi.controls {
-                        collect_control_names(ctrl, &mut names);
-                    }
-                }
+            for ctrl in self.parsed.form.controls() {
+                collect_control_names(ctrl, &mut names);
             }
             names
         };

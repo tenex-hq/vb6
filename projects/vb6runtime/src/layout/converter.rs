@@ -141,6 +141,16 @@ pub fn convert_form(
         vb6parse::language::FormRoot::MDIForm(mdi) => {
             convert_mdi_form_impl(mdi, Vec::new(), config)
         }
+        vb6parse::language::FormRoot::UserControl(_)
+        | vb6parse::language::FormRoot::PropertyPage(_) => Err(LayoutError::UnsupportedControl {
+            name: root.name().to_string(),
+            kind: if root.is_user_control() {
+                "UserControl".to_string()
+            } else {
+                "PropertyPage".to_string()
+            },
+            message: "only forms and MDI forms can be laid out as windows".to_string(),
+        }),
     }
 }
 
@@ -420,27 +430,15 @@ pub fn build_event_bindings(
     let mut bindings: HashMap<(String, String), String> = HashMap::new();
 
     // Get the form name for form-level event detection
-    let form_name = match root {
-        vb6parse::language::FormRoot::Form(f) => f.name.clone(),
-        vb6parse::language::FormRoot::MDIForm(m) => m.name.clone(),
-    };
+    let form_name = root.name().to_string();
 
     // Collect all control names recursively
-    let all_control_names: Vec<String> = match root {
-        vb6parse::language::FormRoot::Form(form) => {
-            let mut names = Vec::new();
-            for ctrl in &form.controls {
-                collect_layout_control_names(ctrl, &mut names);
-            }
-            names
+    let all_control_names: Vec<String> = {
+        let mut names = Vec::new();
+        for ctrl in root.controls() {
+            collect_layout_control_names(ctrl, &mut names);
         }
-        vb6parse::language::FormRoot::MDIForm(mdi) => {
-            let mut names = Vec::new();
-            for ctrl in &mdi.controls {
-                collect_layout_control_names(ctrl, &mut names);
-            }
-            names
-        }
+        names
     };
 
     // Get procedure names from the CST

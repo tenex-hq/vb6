@@ -188,7 +188,7 @@ use crate::language::{
     DataProperties, DirListBoxProperties, DriveListBoxProperties, FileListBoxProperties, Font,
     Form, FormProperties, FormRoot, FrameProperties, LabelProperties, ListBoxProperties, MDIForm,
     MDIFormProperties, MenuControl, MenuProperties, OptionButtonProperties, PictureBoxProperties,
-    PropertyGroup, TextBoxProperties, Token,
+    PropertyGroup, PropertyPage, TextBoxProperties, Token, UserControl,
 };
 use crate::lexer::{TokenStream, tokenize};
 use crate::parsers::SyntaxKind;
@@ -1444,8 +1444,9 @@ impl<'a> Parser<'a> {
 
     /// Build `FormRoot` from control type string and properties
     ///
-    /// This function is used for parsing top-level form elements.
-    /// Only `VB.Form` and `VB.MDIForm` are valid top-level types.
+    /// This function is used for parsing the top-level element of a designer
+    /// file. Valid top-level types are `VB.Form` and `VB.MDIForm` (`.frm`),
+    /// `VB.UserControl` (`.ctl`) and `VB.PropertyPage` (`.pag`).
     #[allow(clippy::too_many_arguments)]
     fn build_form_root(
         control_type: &str,
@@ -1492,6 +1493,24 @@ impl<'a> Parser<'a> {
                     menus,
                 }))
             }
+            "VB.UserControl" => Ok(FormRoot::UserControl(UserControl {
+                name: control_name,
+                tag,
+                index,
+                properties: properties.into(),
+                property_groups: groups.to_vec(),
+                controls: child_controls,
+                menus,
+            })),
+            "VB.PropertyPage" => Ok(FormRoot::PropertyPage(PropertyPage {
+                name: control_name,
+                tag,
+                index,
+                properties: properties.into(),
+                property_groups: groups.to_vec(),
+                controls: child_controls,
+                menus,
+            })),
             _ => Err(ErrorKind::Form(FormError::InvalidTopLevelControl {
                 control_type: control_type.to_string(),
             })),
@@ -1780,13 +1799,13 @@ impl<'a> Parser<'a> {
 
     /// Parse properties block directly to `FormRoot` for top-level form elements.
     ///
-    /// This function is specifically for parsing the top-level form element in
-    /// `.frm`, `.ctl`, and `.dob` files. It enforces that only `VB.Form` or
-    /// `VB.MDIForm` can be used as the root element.
+    /// This function is specifically for parsing the top-level element in
+    /// `.frm`, `.ctl`, `.pag` and `.dob` files. The root element has to be a
+    /// `VB.Form`, `VB.MDIForm`, `VB.UserControl` or `VB.PropertyPage`.
     ///
     /// # Returns
     ///
-    /// A `ParseResult` containing either a `FormRoot` (`Form` or `MDIForm`) or `None`,
+    /// A `ParseResult` containing a `FormRoot` or `None`,
     /// along with any parsing failures encountered.
     pub(crate) fn parse_properties_block_to_form_root(&mut self) -> ParseResult<'a, FormRoot> {
         use Properties;
@@ -1803,7 +1822,7 @@ impl<'a> Parser<'a> {
         self.consume_advance(); // BEGIN
         self.skip_whitespace();
 
-        // Parse control type (e.g., "VB.Form" or "VB.MDIForm")
+        // Parse control type (e.g., "VB.Form", "VB.MDIForm" or "VB.UserControl")
         let control_type = self.parse_control_type_direct();
         self.skip_whitespace();
 

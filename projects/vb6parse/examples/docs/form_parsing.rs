@@ -61,5 +61,12 @@ End Sub
                 println!("      - {} ({})", child.name(), child.kind());
             }
         }
+        root @ (vb6parse::language::FormRoot::UserControl(_)
+        | vb6parse::language::FormRoot::PropertyPage(_)) => {
+            println!("{root}");
+            for child in root.controls() {
+                println!("      - {} ({})", child.name(), child.kind());
+            }
+        }
     }
 }

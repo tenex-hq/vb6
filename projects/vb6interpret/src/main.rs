@@ -365,6 +365,12 @@ fn launch_tauri(project: LoadedProject, startup_form_html: (String, u32)) -> ! {
                             let caption = mdi.properties.caption.clone();
                             (w.max(10.0), h.max(10.0), caption)
                         }
+                        // A user control or property page is never a startup
+                        // form, so it gets the same fallback as a missing form.
+                        vb6parse::language::FormRoot::UserControl(_)
+                        | vb6parse::language::FormRoot::PropertyPage(_) => {
+                            (10.0, 10.0, String::new())
+                        }
                     })
                     .unwrap_or((10.0, 10.0, String::new()));
                 (form_name.clone(), caption, w, h)
