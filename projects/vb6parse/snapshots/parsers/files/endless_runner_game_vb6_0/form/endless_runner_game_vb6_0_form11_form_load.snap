@@ -188,6 +188,7 @@ form:
                 Top: "11400"
                 Version: "393216"
             property_groups: []
+            controls: []
       - name: open
         tag: ""
         index: 0
@@ -482,6 +483,7 @@ form:
                 volume: "50"
                 windowlessVideo: "0"
             property_groups: []
+            controls: []
       - name: Label1
         tag: ""
         index: 0

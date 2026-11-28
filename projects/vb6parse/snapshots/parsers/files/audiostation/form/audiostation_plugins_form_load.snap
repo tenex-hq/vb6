@@ -106,6 +106,7 @@ form:
                     Left: "\"Name\""
                   Width:
                     Left: "2540"
+            controls: []
     menus: []
 objects:
   - uuid: 831fdd16-0c5c-11d2-a9fc-0000f8754da1

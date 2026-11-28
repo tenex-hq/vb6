@@ -87,6 +87,7 @@ form:
                 Left: "480"
                 Top: "360"
             property_groups: []
+            controls: []
     menus: []
 objects:
   - uuid: 5f5c69a3-5434-4a28-b392-38259f02830a

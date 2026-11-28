@@ -488,6 +488,7 @@ form:
                 volume: "50"
                 windowlessVideo: "0"
             property_groups: []
+            controls: []
       - name: Image2
         tag: ""
         index: 0

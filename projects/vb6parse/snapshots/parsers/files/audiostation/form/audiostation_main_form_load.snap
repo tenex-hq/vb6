@@ -99,6 +99,113 @@ form:
                 Left: "120"
                 Top: "9240"
             property_groups: []
+            controls:
+              - name: AdioMidiPlayer
+                tag: ""
+                index: 0
+                kind:
+                  Custom:
+                    properties:
+                      property_store:
+                        ExtentX: "847"
+                        ExtentY: "847"
+                        Left: "3000"
+                        Top: "0"
+                    property_groups: []
+                    controls: []
+              - name: AdioMediaPlayer
+                tag: ""
+                index: 0
+                kind:
+                  Custom:
+                    properties:
+                      property_store:
+                        ExtentX: "847"
+                        ExtentY: "847"
+                        Left: "2400"
+                        Top: "0"
+                    property_groups: []
+                    controls: []
+              - name: AdioRecorder
+                tag: ""
+                index: 0
+                kind:
+                  Custom:
+                    properties:
+                      property_store:
+                        ExtentX: "847"
+                        ExtentY: "847"
+                        Left: "1800"
+                        Top: "0"
+                    property_groups: []
+                    controls: []
+              - name: AdioTagging
+                tag: ""
+                index: 0
+                kind:
+                  Custom:
+                    properties:
+                      property_store:
+                        ExtentX: "847"
+                        ExtentY: "847"
+                        Left: "3840"
+                        Top: "0"
+                    property_groups: []
+                    controls: []
+              - name: AdioCDPlayer
+                tag: ""
+                index: 0
+                kind:
+                  Custom:
+                    properties:
+                      property_store:
+                        ExtentX: "847"
+                        ExtentY: "847"
+                        Left: "1200"
+                        Top: "0"
+                    property_groups: []
+                    controls: []
+              - name: AdioAudioPeak
+                tag: ""
+                index: 0
+                kind:
+                  Custom:
+                    properties:
+                      property_store:
+                        ExtentX: "847"
+                        ExtentY: "847"
+                        Left: "600"
+                        Top: "0"
+                    property_groups: []
+                    controls: []
+              - name: AdioMidiPlaylist
+                tag: ""
+                index: 0
+                kind:
+                  Custom:
+                    properties:
+                      property_store:
+                        AllowDuplicateItems: "0"
+                        ExtentX: "847"
+                        ExtentY: "847"
+                        Left: "5280"
+                        Top: "0"
+                    property_groups: []
+                    controls: []
+              - name: AdioMediaPlaylist
+                tag: ""
+                index: 0
+                kind:
+                  Custom:
+                    properties:
+                      property_store:
+                        AllowDuplicateItems: "0"
+                        ExtentX: "847"
+                        ExtentY: "847"
+                        Left: "4680"
+                        Top: "0"
+                    property_groups: []
+                    controls: []
       - name: PictureBox_Disabled
         tag: ""
         index: 0
@@ -177,6 +284,7 @@ form:
                 Left: "12000"
                 Top: "1920"
             property_groups: []
+            controls: []
       - name: Element
         tag: "OFF"
         index: 6
@@ -326,6 +434,7 @@ form:
                                 Top: "15"
                                 Width: "1770"
                             property_groups: []
+                            controls: []
                       - name: Label1
                         tag: ""
                         index: 0
@@ -513,6 +622,7 @@ form:
                           Left: "\"Form_Main.frx\":1E1D1"
                   NumListImages:
                     Left: "5"
+            controls: []
       - name: Imagelist_CDAnimation
         tag: ""
         index: 0
@@ -598,6 +708,7 @@ form:
                           Left: "\"Form_Main.frx\":78201"
                   NumListImages:
                     Left: "7"
+            controls: []
       - name: Trm_CD_Animation
         tag: "1"
         index: 0
@@ -724,6 +835,7 @@ form:
                             Left: "0"
                           Weight:
                             Left: "400"
+                    controls: []
               - name: iLabelX3
                 tag: ""
                 index: 0
@@ -776,6 +888,7 @@ form:
                             Left: "0"
                           Weight:
                             Left: "400"
+                    controls: []
               - name: iLabelX4
                 tag: ""
                 index: 0
@@ -828,6 +941,7 @@ form:
                             Left: "0"
                           Weight:
                             Left: "400"
+                    controls: []
               - name: ILaMaster
                 tag: ""
                 index: 0
@@ -880,6 +994,7 @@ form:
                             Left: "0"
                           Weight:
                             Left: "400"
+                    controls: []
               - name: iLabelX2
                 tag: ""
                 index: 0
@@ -932,6 +1047,7 @@ form:
                             Left: "0"
                           Weight:
                             Left: "400"
+                    controls: []
               - name: Slider_Master
                 tag: ""
                 index: 0
@@ -948,6 +1064,7 @@ form:
                         Top: "0"
                         Width: "615"
                     property_groups: []
+                    controls: []
               - name: Picture1
                 tag: ""
                 index: 0
@@ -1057,6 +1174,7 @@ form:
                                 Visible: "-1"
                                 Width: "17"
                             property_groups: []
+                            controls: []
               - name: Slider_Record
                 tag: ""
                 index: 0
@@ -1073,6 +1191,7 @@ form:
                         Top: "0"
                         Width: "615"
                     property_groups: []
+                    controls: []
               - name: Slider_CD_Volume
                 tag: ""
                 index: 0
@@ -1089,6 +1208,7 @@ form:
                         Top: "0"
                         Width: "615"
                     property_groups: []
+                    controls: []
               - name: Slider_CD_Balance
                 tag: ""
                 index: 0
@@ -1107,6 +1227,7 @@ form:
                         Value: "0"
                         Width: "615"
                     property_groups: []
+                    controls: []
               - name: Slider_Dat_Volume
                 tag: ""
                 index: 0
@@ -1123,6 +1244,7 @@ form:
                         Top: "0"
                         Width: "615"
                     property_groups: []
+                    controls: []
               - name: Slider_Dat_Balance
                 tag: ""
                 index: 0
@@ -1141,6 +1263,7 @@ form:
                         Value: "0"
                         Width: "615"
                     property_groups: []
+                    controls: []
               - name: Slider_Midi_Volume
                 tag: ""
                 index: 0
@@ -1157,6 +1280,7 @@ form:
                         Top: "0"
                         Width: "615"
                     property_groups: []
+                    controls: []
               - name: Switch_Master
                 tag: ""
                 index: 0
@@ -1219,6 +1343,7 @@ form:
                             Left: "0"
                           Weight:
                             Left: "400"
+                    controls: []
               - name: Switch_Rec
                 tag: ""
                 index: 0
@@ -1281,6 +1406,7 @@ form:
                             Left: "0"
                           Weight:
                             Left: "400"
+                    controls: []
               - name: Switch_CD
                 tag: ""
                 index: 0
@@ -1343,6 +1469,7 @@ form:
                             Left: "0"
                           Weight:
                             Left: "400"
+                    controls: []
               - name: Switch_Dat
                 tag: ""
                 index: 0
@@ -1405,6 +1532,7 @@ form:
                             Left: "0"
                           Weight:
                             Left: "400"
+                    controls: []
               - name: Switch_Midi
                 tag: ""
                 index: 0
@@ -1467,6 +1595,7 @@ form:
                             Left: "0"
                           Weight:
                             Left: "400"
+                    controls: []
               - name: Image1
                 tag: ""
                 index: 0
@@ -1617,6 +1746,7 @@ form:
                           Left: "\"Form_Main.frx\":BD377"
                   NumListImages:
                     Left: "8"
+            controls: []
       - name: Element
         tag: "OFF"
         index: 3
@@ -1763,6 +1893,7 @@ form:
                                 Top: "50"
                                 Width: "1095"
                             property_groups: []
+                            controls: []
                       - name: Button_CDLoop
                         tag: ""
                         index: 0
@@ -1781,6 +1912,7 @@ form:
                                 Top: "50"
                                 Width: "1095"
                             property_groups: []
+                            controls: []
               - name: Light_Panel_CD
                 tag: ""
                 index: 0
@@ -2338,6 +2470,7 @@ form:
                         Top: "180"
                         Width: "1155"
                     property_groups: []
+                    controls: []
               - name: DigitBox_CDTrack
                 tag: ""
                 index: 0
@@ -2359,6 +2492,7 @@ form:
                         Top: "180"
                         Width: "540"
                     property_groups: []
+                    controls: []
               - name: Light_CD_Play_On
                 tag: ""
                 index: 0
@@ -2531,6 +2665,7 @@ form:
                             Left: "0"
                           Weight:
                             Left: "700"
+                    controls: []
               - name: Label_StreamTitle
                 tag: ""
                 index: 0
@@ -2583,6 +2718,7 @@ form:
                             Left: "0"
                           Weight:
                             Left: "400"
+                    controls: []
               - name: Picture2
                 tag: ""
                 index: 0
@@ -2695,6 +2831,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 1
@@ -2743,6 +2880,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 2
@@ -2791,6 +2929,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 3
@@ -2839,6 +2978,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 4
@@ -2887,6 +3027,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 5
@@ -2935,6 +3076,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 6
@@ -2983,6 +3125,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 7
@@ -3031,6 +3174,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 8
@@ -3079,6 +3223,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 9
@@ -3127,6 +3272,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 10
@@ -3175,6 +3321,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 11
@@ -3223,6 +3370,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 12
@@ -3271,6 +3419,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 13
@@ -3319,6 +3468,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 14
@@ -3367,6 +3517,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 15
@@ -3415,6 +3566,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 16
@@ -3463,6 +3615,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 17
@@ -3511,6 +3664,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 18
@@ -3559,6 +3713,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 19
@@ -3607,6 +3762,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 20
@@ -3655,6 +3811,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 21
@@ -3703,6 +3860,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 22
@@ -3751,6 +3909,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 23
@@ -3799,6 +3958,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 24
@@ -3847,6 +4007,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 25
@@ -3895,6 +4056,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 26
@@ -3943,6 +4105,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 27
@@ -3991,6 +4154,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: LedBar_Spectrum
                         tag: ""
                         index: 28
@@ -4039,6 +4203,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
               - name: Button_OpenStream
                 tag: ""
                 index: 0
@@ -4187,6 +4352,7 @@ form:
                         Top: "375"
                         Width: "540"
                     property_groups: []
+                    controls: []
               - name: Button_TunerMemory
                 tag: ""
                 index: 0
@@ -4206,6 +4372,7 @@ form:
                         Top: "375"
                         Width: "540"
                     property_groups: []
+                    controls: []
               - name: Picture6
                 tag: ""
                 index: 0
@@ -4334,6 +4501,7 @@ form:
                         Top: "375"
                         Width: "540"
                     property_groups: []
+                    controls: []
               - name: Button_TunerMemory
                 tag: ""
                 index: 3
@@ -4353,6 +4521,7 @@ form:
                         Top: "375"
                         Width: "540"
                     property_groups: []
+                    controls: []
               - name: Button_TunerMemory
                 tag: ""
                 index: 4
@@ -4372,6 +4541,7 @@ form:
                         Top: "375"
                         Width: "540"
                     property_groups: []
+                    controls: []
               - name: Button_TunerMemory
                 tag: ""
                 index: 5
@@ -4391,6 +4561,7 @@ form:
                         Top: "375"
                         Width: "540"
                     property_groups: []
+                    controls: []
               - name: Button_TunerMemory
                 tag: ""
                 index: 6
@@ -4410,6 +4581,7 @@ form:
                         Top: "375"
                         Width: "540"
                     property_groups: []
+                    controls: []
               - name: Button_TunerMemory
                 tag: ""
                 index: 7
@@ -4429,6 +4601,7 @@ form:
                         Top: "375"
                         Width: "540"
                     property_groups: []
+                    controls: []
       - name: Element
         tag: "OFF"
         index: 2
@@ -4514,6 +4687,7 @@ form:
                         Top: "180"
                         Width: "1155"
                     property_groups: []
+                    controls: []
               - name: Picturebox_Recording
                 tag: ""
                 index: 0
@@ -5510,6 +5684,7 @@ form:
                                 Top: "5"
                                 Width: "1215"
                             property_groups: []
+                            controls: []
                       - name: cmdSettingsDat
                         tag: ""
                         index: 0
@@ -5527,6 +5702,7 @@ form:
                                 Top: "810"
                                 Width: "1215"
                             property_groups: []
+                            controls: []
               - name: LedBar_DatLeft
                 tag: ""
                 index: 0
@@ -5574,6 +5750,7 @@ form:
                         Visible: "-1"
                         Width: "129"
                     property_groups: []
+                    controls: []
               - name: LedBar_DatRight
                 tag: ""
                 index: 0
@@ -5621,6 +5798,7 @@ form:
                         Visible: "-1"
                         Width: "129"
                     property_groups: []
+                    controls: []
               - name: DigitBox_DatTrack
                 tag: ""
                 index: 0
@@ -5641,6 +5819,7 @@ form:
                         Top: "180"
                         Width: "540"
                     property_groups: []
+                    controls: []
               - name: Light_Dat_Play_On
                 tag: ""
                 index: 0
@@ -5780,6 +5959,7 @@ form:
                         Top: "230"
                         Width: "855"
                     property_groups: []
+                    controls: []
               - name: Picture9
                 tag: ""
                 index: 0
@@ -5892,6 +6072,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: VU_Midi
                         tag: ""
                         index: 1
@@ -5940,6 +6121,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: VU_Midi
                         tag: ""
                         index: 2
@@ -5988,6 +6170,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: VU_Midi
                         tag: ""
                         index: 3
@@ -6036,6 +6219,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: VU_Midi
                         tag: ""
                         index: 4
@@ -6084,6 +6268,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: VU_Midi
                         tag: ""
                         index: 5
@@ -6132,6 +6317,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: VU_Midi
                         tag: ""
                         index: 6
@@ -6180,6 +6366,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: VU_Midi
                         tag: ""
                         index: 7
@@ -6228,6 +6415,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: VU_Midi
                         tag: ""
                         index: 8
@@ -6276,6 +6464,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: VU_Midi
                         tag: ""
                         index: 9
@@ -6324,6 +6513,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: VU_Midi
                         tag: ""
                         index: 10
@@ -6372,6 +6562,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: VU_Midi
                         tag: ""
                         index: 11
@@ -6420,6 +6611,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: VU_Midi
                         tag: ""
                         index: 12
@@ -6468,6 +6660,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: VU_Midi
                         tag: ""
                         index: 13
@@ -6516,6 +6709,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: VU_Midi
                         tag: ""
                         index: 14
@@ -6564,6 +6758,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
                       - name: VU_Midi
                         tag: ""
                         index: 15
@@ -6612,6 +6807,7 @@ form:
                                 Visible: "-1"
                                 Width: "7"
                             property_groups: []
+                            controls: []
               - name: Picture13
                 tag: ""
                 index: 0
@@ -7058,6 +7254,7 @@ form:
                                 Top: "20"
                                 Width: "1215"
                             property_groups: []
+                            controls: []
                       - name: cmdSettingsMidi
                         tag: ""
                         index: 0
@@ -7075,6 +7272,7 @@ form:
                                 Top: "800"
                                 Width: "1215"
                             property_groups: []
+                            controls: []
               - name: DigitBox_MidiTrack
                 tag: ""
                 index: 0
@@ -7096,6 +7294,7 @@ form:
                         Top: "180"
                         Width: "540"
                     property_groups: []
+                    controls: []
               - name: Light_Midi_Floppy_Drive
                 tag: ""
                 index: 0
@@ -7392,6 +7591,7 @@ form:
                         Top: "120"
                         Width: "825"
                     property_groups: []
+                    controls: []
               - name: Button_Power
                 tag: ""
                 index: 4
@@ -7411,6 +7611,7 @@ form:
                         Top: "120"
                         Width: "825"
                     property_groups: []
+                    controls: []
               - name: Button_Power
                 tag: ""
                 index: 3
@@ -7430,6 +7631,7 @@ form:
                         Top: "120"
                         Width: "825"
                     property_groups: []
+                    controls: []
               - name: Button_Power
                 tag: ""
                 index: 1
@@ -7449,6 +7651,7 @@ form:
                         Top: "120"
                         Width: "825"
                     property_groups: []
+                    controls: []
               - name: Button_Power
                 tag: ""
                 index: 2
@@ -7468,6 +7671,7 @@ form:
                         Top: "120"
                         Width: "825"
                     property_groups: []
+                    controls: []
               - name: Button_Power
                 tag: ""
                 index: 0
@@ -7486,6 +7690,7 @@ form:
                         Top: "120"
                         Width: "795"
                     property_groups: []
+                    controls: []
               - name: OptionsMenuButton
                 tag: ""
                 index: 0
@@ -7627,6 +7832,7 @@ form:
                           Left: "\"Form_Main.frx\":313D7D"
                   NumListImages:
                     Left: "7"
+            controls: []
       - name: ShellPipe
         tag: ""
         index: 0
@@ -7640,6 +7846,7 @@ form:
                 PollInterval: "300"
                 Top: "3120"
             property_groups: []
+            controls: []
     menus:
       - name: menu_Popup01
         tag: ""

@@ -1636,6 +1636,7 @@ mod tests {
                     property_store: HashMap::new(),
                 },
                 property_groups: Vec::new(),
+                controls: Vec::new(),
             },
         )
     }
@@ -2283,6 +2284,7 @@ mod tests {
             layout_type_from_kind(&ControlKind::Custom {
                 properties: Default::default(),
                 property_groups: vec![],
+                controls: vec![],
             }),
             LayoutControlType::Custom
         );

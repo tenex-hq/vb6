@@ -116,6 +116,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "400"
+            controls: []
       - name: command1
         tag: ""
         index: 0
@@ -152,6 +153,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "700"
+            controls: []
       - name: gList1
         tag: ""
         index: 0
@@ -189,6 +191,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "700"
+            controls: []
       - name: gList3
         tag: ""
         index: 0
@@ -224,6 +227,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "700"
+            controls: []
       - name: command2
         tag: ""
         index: 0
@@ -260,6 +264,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "700"
+            controls: []
     menus: []
 objects: []
 version:

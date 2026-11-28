@@ -433,6 +433,7 @@ form:
                 Top: "2520"
                 Width: "1185"
             property_groups: []
+            controls: []
       - name: Button_Save
         tag: "1004"
         index: 0
@@ -451,6 +452,7 @@ form:
                 Top: "2520"
                 Width: "1185"
             property_groups: []
+            controls: []
     menus: []
 objects: []
 version:

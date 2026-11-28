@@ -301,6 +301,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "400"
+            controls: []
       - name: List1
         tag: ""
         index: 0
@@ -337,6 +338,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "400"
+            controls: []
       - name: view1
         tag: ""
         index: 0
@@ -370,6 +372,7 @@ form:
                 Visible: "0"
                 Width: "7995"
             property_groups: []
+            controls: []
       - name: DIS
         tag: ""
         index: 0

@@ -115,6 +115,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "700"
+            controls: []
       - name: gList3
         tag: ""
         index: 0
@@ -153,6 +154,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "700"
+            controls: []
       - name: gList0
         tag: ""
         index: 0
@@ -190,6 +192,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "700"
+            controls: []
       - name: gList1
         tag: ""
         index: 0
@@ -227,6 +230,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "700"
+            controls: []
       - name: gList3
         tag: ""
         index: 1
@@ -266,6 +270,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "700"
+            controls: []
       - name: gList3
         tag: ""
         index: 2
@@ -305,6 +310,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "700"
+            controls: []
       - name: gList2
         tag: ""
         index: 0
@@ -344,6 +350,7 @@ form:
                     Left: "0"
                   Weight:
                     Left: "400"
+            controls: []
     menus: []
 objects: []
 version:

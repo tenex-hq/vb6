@@ -94,6 +94,7 @@ form:
                 Top: "3120"
                 Width: "1095"
             property_groups: []
+            controls: []
       - name: Textbox_Properties
         tag: ""
         index: 0

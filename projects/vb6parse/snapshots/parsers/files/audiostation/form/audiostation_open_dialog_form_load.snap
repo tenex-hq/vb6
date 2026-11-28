@@ -101,6 +101,74 @@ form:
                 Version: "393216"
                 Width: "8055"
             property_groups: []
+            controls:
+              - name: Imagelist_Listview
+                tag: ""
+                index: 0
+                kind:
+                  Custom:
+                    properties:
+                      property_store:
+                        BackColor: "-2147483643"
+                        ExtentX: "1005"
+                        ExtentY: "1005"
+                        ImageHeight: "16"
+                        ImageWidth: "16"
+                        Left: "7320"
+                        MaskColor: "12632256"
+                        Top: "480"
+                        Version: "393216"
+                    property_groups:
+                      - name: Images
+                        guid: 2c247f25-8591-11d1-b16a-00c0f0283628
+                        properties:
+                          ListImage1:
+                            Right:
+                              name: ListImage1
+                              guid: 2c247f27-8591-11d1-b16a-00c0f0283628
+                              properties:
+                                Key:
+                                  Left: "\"\""
+                                Picture:
+                                  Left: "\"Form_OpenDialog.frx\":0028"
+                          ListImage2:
+                            Right:
+                              name: ListImage2
+                              guid: 2c247f27-8591-11d1-b16a-00c0f0283628
+                              properties:
+                                Key:
+                                  Left: "\"\""
+                                Picture:
+                                  Left: "\"Form_OpenDialog.frx\":0183"
+                          NumListImages:
+                            Left: "2"
+                    controls: []
+              - name: Listview_Streams
+                tag: ""
+                index: 0
+                kind:
+                  Custom:
+                    properties:
+                      property_store:
+                        Appearance: "0"
+                        BackColor: "-2147483633"
+                        ExtentX: "13785"
+                        ExtentY: "7541"
+                        ForeColor: "-2147483640"
+                        Height: "4275"
+                        HideSelection: "-1"
+                        LabelEdit: "1"
+                        LabelWrap: "-1"
+                        Left: "120"
+                        NumItems: "0"
+                        SmallIcons: Imagelist_Listview
+                        TabIndex: "3"
+                        Top: "400"
+                        Version: "393217"
+                        View: "2"
+                        Width: "7815"
+                    property_groups: []
+                    controls: []
       - name: Button_Cancel
         tag: ""
         index: 0
@@ -118,6 +186,7 @@ form:
                 Top: "5040"
                 Width: "1335"
             property_groups: []
+            controls: []
       - name: Button_Open
         tag: ""
         index: 0
@@ -135,6 +204,7 @@ form:
                 Top: "5040"
                 Width: "1335"
             property_groups: []
+            controls: []
     menus: []
 objects:
   - uuid: 831fdd16-0c5c-11d2-a9fc-0000f8754da1
