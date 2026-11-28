@@ -136,24 +136,24 @@ form:
               - name: ColumnHeader(1)
                 guid: bdd1f052-858b-11d1-b16a-00c0f0283628
                 properties:
-                  Width:
+                  Object.Width:
                     Left: "1392"
               - name: ColumnHeader(2)
                 guid: bdd1f052-858b-11d1-b16a-00c0f0283628
                 properties:
+                  Object.Width:
+                    Left: "14658"
                   SubItemIndex:
                     Left: "1"
-                  Width:
-                    Left: "14658"
               - name: ColumnHeader(3)
                 guid: bdd1f052-858b-11d1-b16a-00c0f0283628
                 properties:
                   Alignment:
                     Left: "1"
+                  Object.Width:
+                    Left: "1429"
                   SubItemIndex:
                     Left: "2"
-                  Width:
-                    Left: "1429"
             controls: []
       - name: DirToPlaylist
         tag: ""

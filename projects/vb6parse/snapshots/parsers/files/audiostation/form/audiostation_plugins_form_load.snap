@@ -102,10 +102,10 @@ form:
               - name: ColumnHeader(1)
                 guid: bdd1f052-858b-11d1-b16a-00c0f0283628
                 properties:
+                  Object.Width:
+                    Left: "2540"
                   Text:
                     Left: "\"Name\""
-                  Width:
-                    Left: "2540"
             controls: []
     menus: []
 objects:

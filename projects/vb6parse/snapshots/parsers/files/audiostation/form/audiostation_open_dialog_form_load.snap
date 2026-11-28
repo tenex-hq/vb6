@@ -85,16 +85,21 @@ form:
             properties:
               property_store:
                 BackColor: "12632256"
-                ControlCount: "2"
-                ControlEnabled: "-1"
-                Enabled: "0"
                 ExtentX: "14208"
                 ExtentY: "8493"
                 Height: "4815"
                 Left: "120"
+                Tab(0).Control(0): Listview_Streams
+                Tab(0).Control(0).Enabled: "0"
+                Tab(0).Control(1): Imagelist_Listview
+                Tab(0).Control(1).Enabled: "0"
+                Tab(0).ControlCount: "2"
+                Tab(0).ControlEnabled: "-1"
+                TabCaption(0): Existing
                 TabHeight: "520"
                 TabIndex: "0"
                 TabMaxWidth: "2117"
+                TabPicture(0): "\"Form_OpenDialog.frx\":000"
                 Tabs: "1"
                 TabsPerRow: "1"
                 Top: "120"
