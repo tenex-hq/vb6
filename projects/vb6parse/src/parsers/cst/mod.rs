@@ -932,6 +932,8 @@ impl<'a> Parser<'a> {
             return None;
         };
 
+        let key = self.parse_property_key_suffix_direct(key)?;
+
         self.skip_whitespace();
 
         // Parse = sign
@@ -1015,6 +1017,61 @@ impl<'a> Parser<'a> {
         };
 
         Some((key, value))
+    }
+
+    /// Append the index and member parts that follow a property name.
+    ///
+    /// Handles an indexed property such as `TabCaption(0) = "First"`, or a
+    /// member of an indexed or object-valued property such as
+    /// `Tab(0).ControlCount = 2`, `Tab(0).Control(1) = "txtName"` or
+    /// `Object.Height = 14`. `ActiveX` controls write one line per element.
+    /// Index and member stay part of the key, so each element is kept as its
+    /// own property. Returns `None` when a part is malformed.
+    fn parse_property_key_suffix_direct(&mut self, mut key: String) -> Option<String> {
+        loop {
+            if self.at_token(Token::LeftParenthesis) {
+                let index = self.parse_property_index_direct()?;
+                key.push('(');
+                key.push_str(&index);
+                key.push(')');
+            } else if self.at_token(Token::PeriodOperator) {
+                self.consume_advance(); // .
+                if !(self.is_identifier() || self.at_keyword()) {
+                    return None;
+                }
+                let (text, _) = *self.tokens.get(self.pos)?;
+                self.consume_advance();
+                key.push('.');
+                key.push_str(text);
+            } else {
+                return Some(key);
+            }
+        }
+    }
+
+    /// Parse the index of an indexed property, `(0)` in `TabCaption(0) = "First"`.
+    ///
+    /// Expects the current token to be `(`. Returns the text between the
+    /// parentheses with whitespace removed (`0`, or `1,2` for two dimensions),
+    /// and leaves the position after `)`. Returns `None` when the line ends
+    /// before the closing parenthesis.
+    fn parse_property_index_direct(&mut self) -> Option<String> {
+        if !self.at_token(Token::LeftParenthesis) {
+            return None;
+        }
+        self.consume_advance(); // (
+
+        let mut index = String::new();
+        while !self.is_at_end() && !self.at_token(Token::Newline) {
+            let (text, token) = *self.tokens.get(self.pos)?;
+            self.consume_advance();
+            match token {
+                Token::RightParenthesis => return Some(index),
+                Token::Whitespace => {}
+                _ => index.push_str(text),
+            }
+        }
+        None
     }
 
     /// Parse property group directly (BeginProperty...EndProperty)
