@@ -1,6 +1,5 @@
 ---
 source: projects/vb6parse/tests/files/environment/class.rs
-assertion_line: 1929
 expression: class
 ---
 header:
@@ -2757,10 +2756,10 @@ cst:
                 text: " "
               - kind: Identifier
                 text: comment
-          - kind: DollarSign
-            text: $
-          - kind: RightParenthesis
-            text: )
+              - kind: DollarSign
+                text: $
+              - kind: RightParenthesis
+                text: )
           - kind: Whitespace
             text: " "
           - kind: AsKeyword

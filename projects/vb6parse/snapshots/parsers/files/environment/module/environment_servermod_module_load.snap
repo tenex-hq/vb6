@@ -1,6 +1,5 @@
 ---
 source: projects/vb6parse/tests/files/environment/module.rs
-assertion_line: 844
 expression: module
 ---
 name: ServerMod
@@ -54,20 +53,20 @@ cst:
                 text: " "
               - kind: Identifier
                 text: aString
-          - kind: DollarSign
-            text: $
-          - kind: Comma
-            text: ","
-          - kind: Whitespace
-            text: " "
-          - kind: Identifier
-            text: vrs
-          - kind: LeftParenthesis
-            text: (
-          - kind: RightParenthesis
-            text: )
-          - kind: RightParenthesis
-            text: )
+              - kind: DollarSign
+                text: $
+              - kind: Comma
+                text: ","
+              - kind: Whitespace
+                text: " "
+              - kind: Identifier
+                text: vrs
+              - kind: LeftParenthesis
+                text: (
+              - kind: RightParenthesis
+                text: )
+              - kind: RightParenthesis
+                text: )
           - kind: Whitespace
             text: " "
           - kind: AsKeyword
@@ -3358,10 +3357,10 @@ cst:
                 text: " "
               - kind: Identifier
                 text: aString
-          - kind: DollarSign
-            text: $
-          - kind: RightParenthesis
-            text: )
+              - kind: DollarSign
+                text: $
+              - kind: RightParenthesis
+                text: )
           - kind: Whitespace
             text: " "
           - kind: AsKeyword

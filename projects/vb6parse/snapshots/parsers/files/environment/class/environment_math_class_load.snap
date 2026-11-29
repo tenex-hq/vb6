@@ -1,6 +1,5 @@
 ---
 source: projects/vb6parse/tests/files/environment/class.rs
-assertion_line: 1809
 expression: class
 ---
 header:
@@ -40653,18 +40652,20 @@ cst:
                 text: " "
               - kind: Identifier
                 text: frm
-          - kind: DollarSign
-            text: $
-          - kind: Whitespace
-            text: " "
-          - kind: EqualityOperator
-            text: "="
-          - kind: Whitespace
-            text: " "
-          - kind: StringLiteral
-            text: "\"#0.00000\""
-          - kind: RightParenthesis
-            text: )
+              - kind: DollarSign
+                text: $
+              - kind: Whitespace
+                text: " "
+              - kind: EqualityOperator
+                text: "="
+              - kind: Whitespace
+                text: " "
+              - kind: StringLiteralExpression
+                children:
+                  - kind: StringLiteral
+                    text: "\"#0.00000\""
+              - kind: RightParenthesis
+                text: )
           - kind: Whitespace
             text: " "
           - kind: AsKeyword
@@ -40925,18 +40926,20 @@ cst:
                 text: " "
               - kind: Identifier
                 text: frm
-          - kind: DollarSign
-            text: $
-          - kind: Whitespace
-            text: " "
-          - kind: EqualityOperator
-            text: "="
-          - kind: Whitespace
-            text: " "
-          - kind: StringLiteral
-            text: "\"#0.00000\""
-          - kind: RightParenthesis
-            text: )
+              - kind: DollarSign
+                text: $
+              - kind: Whitespace
+                text: " "
+              - kind: EqualityOperator
+                text: "="
+              - kind: Whitespace
+                text: " "
+              - kind: StringLiteralExpression
+                children:
+                  - kind: StringLiteral
+                    text: "\"#0.00000\""
+              - kind: RightParenthesis
+                text: )
           - kind: Whitespace
             text: " "
           - kind: AsKeyword
@@ -41249,18 +41252,20 @@ cst:
                 text: " "
               - kind: Identifier
                 text: frm
-          - kind: DollarSign
-            text: $
-          - kind: Whitespace
-            text: " "
-          - kind: EqualityOperator
-            text: "="
-          - kind: Whitespace
-            text: " "
-          - kind: StringLiteral
-            text: "\"#0.00000\""
-          - kind: RightParenthesis
-            text: )
+              - kind: DollarSign
+                text: $
+              - kind: Whitespace
+                text: " "
+              - kind: EqualityOperator
+                text: "="
+              - kind: Whitespace
+                text: " "
+              - kind: StringLiteralExpression
+                children:
+                  - kind: StringLiteral
+                    text: "\"#0.00000\""
+              - kind: RightParenthesis
+                text: )
           - kind: Whitespace
             text: " "
           - kind: AsKeyword
@@ -41469,18 +41474,20 @@ cst:
                 text: " "
               - kind: Identifier
                 text: frm
-          - kind: DollarSign
-            text: $
-          - kind: Whitespace
-            text: " "
-          - kind: EqualityOperator
-            text: "="
-          - kind: Whitespace
-            text: " "
-          - kind: StringLiteral
-            text: "\"#0.00000\""
-          - kind: RightParenthesis
-            text: )
+              - kind: DollarSign
+                text: $
+              - kind: Whitespace
+                text: " "
+              - kind: EqualityOperator
+                text: "="
+              - kind: Whitespace
+                text: " "
+              - kind: StringLiteralExpression
+                children:
+                  - kind: StringLiteral
+                    text: "\"#0.00000\""
+              - kind: RightParenthesis
+                text: )
           - kind: Whitespace
             text: " "
           - kind: AsKeyword
@@ -45541,10 +45548,10 @@ cst:
                 text: " "
               - kind: Identifier
                 text: frm
-          - kind: DollarSign
-            text: $
-          - kind: RightParenthesis
-            text: )
+              - kind: DollarSign
+                text: $
+              - kind: RightParenthesis
+                text: )
           - kind: Whitespace
             text: " "
           - kind: AsKeyword

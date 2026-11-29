@@ -14,7 +14,7 @@ impl Parser<'_> {
     /// Parse a parameter list: (param1 As Type, param2 As Type)
     ///
     /// VB6 parameter list syntax supports:
-    /// - [Optional] [`ByVal` | `ByRef`] [`ParamArray`] varname[()] [As type] [= defaultvalue]
+    /// - [Optional] [`ByVal` | `ByRef`] [`ParamArray`] varname[type character][()] [As type] [= defaultvalue]
     ///
     /// This parser handles nested parentheses for array parameters and default values.
     pub(crate) fn parse_parameter_list(&mut self) {
@@ -56,6 +56,17 @@ impl Parser<'_> {
             } else {
                 // Error recovery
                 break;
+            }
+
+            // Type character directly after the name: `a%`, `b&`, `c!`, `d#`, `e@`, `f$`.
+            if self.at_token(Token::Percent)
+                || self.at_token(Token::Ampersand)
+                || self.at_token(Token::ExclamationMark)
+                || self.at_token(Token::Octothorpe)
+                || self.at_token(Token::AtSign)
+                || self.at_token(Token::DollarSign)
+            {
+                self.consume_token();
             }
 
             self.consume_whitespace();
