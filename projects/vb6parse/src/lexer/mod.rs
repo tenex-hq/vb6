@@ -355,6 +355,16 @@ pub fn tokenize<'a>(input: &mut SourceStream<'a>) -> ParseResult<'a, TokenStream
             continue;
         }
 
+        // A number written with a leading dot (`.5`) would otherwise become a period
+        // operator followed by an integer. A member name cannot start with a digit, so a
+        // period followed by a digit always starts a number.
+        if starts_with_dot_digit(input)
+            && let Some((literal_text, literal_token)) = take_numeric_literal(input)
+        {
+            tokens.push((literal_text, literal_token));
+            continue;
+        }
+
         if let Some((symbol_text, symbol_token)) = take_symbol(input) {
             tokens.push((symbol_text, symbol_token));
             continue;
@@ -538,14 +548,21 @@ fn take_line_comment_with_token<'a>(
 fn take_numeric_literal<'a>(input: &mut SourceStream<'a>) -> Option<TextTokenTuple<'a>> {
     let start_offset = input.offset;
 
-    // Parse the numeric part (digits, optional decimal point, optional exponent)
-    let _digits = input.take_ascii_digits()?;
-
     let mut has_decimal = false;
     let mut has_exponent = false;
 
+    if starts_with_dot_digit(input) {
+        // Leading-dot form: `.5`, `.25E-3`.
+        let _ = input.take_count(1); // consume '.'
+        input.take_ascii_digits();
+        has_decimal = true;
+    } else {
+        // Parse the numeric part (digits, optional decimal point, optional exponent)
+        let _digits = input.take_ascii_digits()?;
+    }
+
     // Check for decimal point followed by more digits
-    if input.peek_text(".", Comparator::CaseInsensitive).is_some() {
+    if !has_decimal && input.peek_text(".", Comparator::CaseInsensitive).is_some() {
         // Peek ahead to see if there are digits after the period
         let _ = input.take_count(1); // consume '.'
         if input
@@ -600,6 +617,14 @@ fn take_numeric_literal<'a>(input: &mut SourceStream<'a>) -> Option<TextTokenTup
     let literal_text = &input.contents[start_offset..end_offset];
 
     Some((literal_text, token_type))
+}
+
+/// True if the stream continues with a period followed by an ASCII digit.
+fn starts_with_dot_digit(input: &SourceStream) -> bool {
+    input.peek(2).is_some_and(|s| {
+        let mut chars = s.chars();
+        chars.next() == Some('.') && chars.next().is_some_and(|c| c.is_ascii_digit())
+    })
 }
 
 /// We only check the month digits of the stream without actually taking anything.

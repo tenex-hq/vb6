@@ -59,20 +59,16 @@ root:
                   text: "="
                 - kind: Whitespace
                   text: " "
-                - kind: MemberAccessExpression
+                - kind: NumericLiteralExpression
                   children:
-                    - kind: NumericLiteralExpression
-                      children:
-                        - kind: SingleLiteral
-                          text: "123.456"
-                    - kind: PeriodOperator
-                      text: "."
+                    - kind: SingleLiteral
+                      text: "123.456"
             - kind: ErrorRecovery
               children:
                 - kind: ErrorExpectedTokens
                   text: statement
-                - kind: IntegerLiteral
-                  text: "789"
+                - kind: SingleLiteral
+                  text: ".789"
             - kind: Newline
               text: "\n"
         - kind: EndKeyword

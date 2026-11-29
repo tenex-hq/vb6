@@ -1,6 +1,5 @@
 ---
 source: projects/vb6parse/tests/files/environment/class.rs
-assertion_line: 841
 expression: class
 ---
 header:
@@ -12576,14 +12575,8 @@ cst:
                         text: "["
                       - kind: Identifier
                         text: ucsOsvWin8
-                      - kind: ErrorRecovery
-                        children:
-                          - kind: ErrorExpectedTokens
-                            text: enum member name
-                          - kind: PeriodOperator
-                            text: "."
-                      - kind: IntegerLiteral
-                        text: "1"
+                      - kind: SingleLiteral
+                        text: ".1"
                       - kind: RightSquareBracket
                         text: "]"
                       - kind: Whitespace
