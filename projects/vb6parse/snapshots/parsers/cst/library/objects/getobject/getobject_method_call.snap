@@ -21,8 +21,6 @@ root:
                       text: filePath
         - kind: RightParenthesis
           text: )
-    - kind: CallStatement
-      children:
         - kind: PeriodOperator
           text: "."
         - kind: Identifier

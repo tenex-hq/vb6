@@ -1,6 +1,5 @@
 ---
 source: projects/vb6parse/tests/files/environment/module.rs
-assertion_line: 91
 expression: module
 ---
 name: databaseX
@@ -22494,8 +22493,6 @@ cst:
                                             text: "\"ADOX.Catalog\""
                               - kind: RightParenthesis
                                 text: )
-                          - kind: CallStatement
-                            children:
                               - kind: PeriodOperator
                                 text: "."
                               - kind: Identifier
@@ -30932,8 +30929,6 @@ cst:
                                                                                                                             text: k
                                                                                                               - kind: RightParenthesis
                                                                                                                 text: )
-                                                                                                          - kind: CallStatement
-                                                                                                            children:
                                                                                                               - kind: PeriodOperator
                                                                                                                 text: "."
                                                                                                               - kind: NameKeyword
@@ -63964,8 +63959,6 @@ cst:
                                 text: Tablename
                   - kind: RightParenthesis
                     text: )
-              - kind: CallStatement
-                children:
                   - kind: PeriodOperator
                     text: "."
                   - kind: Identifier
@@ -63982,8 +63975,6 @@ cst:
                                 text: "\"ndx\""
                   - kind: RightParenthesis
                     text: )
-              - kind: CallStatement
-                children:
                   - kind: PeriodOperator
                     text: "."
                   - kind: Identifier
@@ -64020,12 +64011,12 @@ cst:
                                 text: Tablename
                   - kind: RightParenthesis
                     text: )
-              - kind: CallStatement
-                children:
                   - kind: PeriodOperator
                     text: "."
                   - kind: Identifier
                     text: indexes
+              - kind: CallStatement
+                children:
                   - kind: PeriodOperator
                     text: "."
                   - kind: Identifier
@@ -64484,24 +64475,16 @@ cst:
                                             text: "\"ndx\""
                               - kind: RightParenthesis
                                 text: )
-                          - kind: CallStatement
-                            children:
                               - kind: PeriodOperator
                                 text: "."
                               - kind: Identifier
                                 text: Remove
                               - kind: Whitespace
                                 text: "  "
-                              - kind: ArgumentList
-                                children:
-                                  - kind: Argument
-                                    children:
-                                      - kind: IdentifierExpression
-                                        children:
-                                          - kind: EndOfLineComment
-                                            text: "' remove the old index/"
-                              - kind: Newline
-                                text: "\r\n"
+                          - kind: EndOfLineComment
+                            text: "' remove the old index/"
+                          - kind: Newline
+                            text: "\r\n"
                           - kind: Whitespace
                             text: " "
                   - kind: EndKeyword

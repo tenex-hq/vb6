@@ -1,6 +1,5 @@
 ---
 source: projects/vb6parse/tests/files/environment/class.rs
-assertion_line: 1268
 expression: class
 ---
 header:
@@ -11398,8 +11397,6 @@ cst:
                                                                                         text: X
                                                                           - kind: RightParenthesis
                                                                             text: )
-                                                                      - kind: CallStatement
-                                                                        children:
                                                                           - kind: PeriodOperator
                                                                             text: "."
                                                                           - kind: Identifier
@@ -11426,8 +11423,6 @@ cst:
                                                                                         text: X
                                                                           - kind: RightParenthesis
                                                                             text: )
-                                                                      - kind: CallStatement
-                                                                        children:
                                                                           - kind: PeriodOperator
                                                                             text: "."
                                                                           - kind: Identifier
@@ -12100,24 +12095,16 @@ cst:
                                                                                             text: X
                                                                               - kind: RightParenthesis
                                                                                 text: )
-                                                                          - kind: CallStatement
-                                                                            children:
                                                                               - kind: PeriodOperator
                                                                                 text: "."
                                                                               - kind: Identifier
                                                                                 text: ShowMenu
-                                                                              - kind: ArgumentList
-                                                                                children:
-                                                                                  - kind: Argument
-                                                                                    children:
-                                                                                      - kind: IdentifierExpression
-                                                                                        children:
-                                                                                          - kind: ColonOperator
-                                                                                            text: ":"
-                                                                                  - kind: Whitespace
-                                                                                    text: " "
+                                                                          - kind: ColonOperator
+                                                                            text: ":"
                                                                           - kind: ExitStatement
                                                                             children:
+                                                                              - kind: Whitespace
+                                                                                text: " "
                                                                               - kind: ExitKeyword
                                                                                 text: Exit
                                                                               - kind: Whitespace
@@ -34448,8 +34435,6 @@ cst:
                                 text: ctrlName
                   - kind: RightParenthesis
                     text: )
-              - kind: CallStatement
-                children:
                   - kind: PeriodOperator
                     text: "."
                   - kind: Identifier

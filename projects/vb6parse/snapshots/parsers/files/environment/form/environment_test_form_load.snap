@@ -21508,8 +21508,6 @@ cst:
                                 text: "0"
                   - kind: RightParenthesis
                     text: )
-              - kind: CallStatement
-                children:
                   - kind: PeriodOperator
                     text: "."
                   - kind: Identifier
@@ -21596,8 +21594,6 @@ cst:
                                 text: "1"
                   - kind: RightParenthesis
                     text: )
-              - kind: CallStatement
-                children:
                   - kind: PeriodOperator
                     text: "."
                   - kind: Identifier
@@ -21684,8 +21680,6 @@ cst:
                                 text: "2"
                   - kind: RightParenthesis
                     text: )
-              - kind: CallStatement
-                children:
                   - kind: PeriodOperator
                     text: "."
                   - kind: Identifier

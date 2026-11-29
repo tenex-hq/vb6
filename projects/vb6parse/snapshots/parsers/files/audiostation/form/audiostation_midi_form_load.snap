@@ -16173,8 +16173,6 @@ cst:
                                 text: i
                   - kind: RightParenthesis
                     text: )
-              - kind: CallStatement
-                children:
                   - kind: PeriodOperator
                     text: "."
                   - kind: Identifier
@@ -16209,8 +16207,6 @@ cst:
                                 text: i
                   - kind: RightParenthesis
                     text: )
-              - kind: CallStatement
-                children:
                   - kind: PeriodOperator
                     text: "."
                   - kind: Identifier
@@ -16245,8 +16241,6 @@ cst:
                                 text: i
                   - kind: RightParenthesis
                     text: )
-              - kind: CallStatement
-                children:
                   - kind: PeriodOperator
                     text: "."
                   - kind: Identifier
@@ -16281,8 +16275,6 @@ cst:
                                 text: i
                   - kind: RightParenthesis
                     text: )
-              - kind: CallStatement
-                children:
                   - kind: PeriodOperator
                     text: "."
                   - kind: Identifier
@@ -16317,8 +16309,6 @@ cst:
                                 text: i
                   - kind: RightParenthesis
                     text: )
-              - kind: CallStatement
-                children:
                   - kind: PeriodOperator
                     text: "."
                   - kind: Identifier

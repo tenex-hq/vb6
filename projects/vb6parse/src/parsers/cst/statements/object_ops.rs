@@ -152,6 +152,10 @@ impl Parser<'_> {
             } else {
                 // No space means parentheses delimit the argument list
                 self.parse_parenthesized_arguments();
+                // `a(i).Method [args]`: the call continues with a member of the indexed element.
+                if self.at_token(Token::PeriodOperator) {
+                    self.parse_member_call_continuation();
+                }
             }
         } else if !self.at_token(Token::Newline) && !self.is_at_end() {
             // Arguments without parentheses (VB6 allows this for Sub calls)
@@ -164,6 +168,36 @@ impl Parser<'_> {
         }
 
         self.builder.finish_node(); // CallStatement
+    }
+
+    /// Continue a call statement after `name(args)` when a member follows directly:
+    /// `a(i).Method`, `a(i).b(j).Method x, y`. The members and index lists stay in the same
+    /// `CallStatement`; the last member takes the call's arguments.
+    fn parse_member_call_continuation(&mut self) {
+        while self.at_token(Token::PeriodOperator) {
+            self.consume_token();
+            if self.is_identifier() || self.at_keyword() {
+                self.consume_token();
+            } else {
+                return;
+            }
+            let has_whitespace_before_paren = self.at_token(Token::Whitespace);
+            self.consume_whitespace();
+            if self.at_token(Token::LeftParenthesis) && !has_whitespace_before_paren {
+                self.parse_parenthesized_arguments();
+                continue;
+            }
+            if !self.at_token(Token::Newline)
+                && !self.at_token(Token::ColonOperator)
+                && !self.at_token(Token::PeriodOperator)
+                && !self.is_at_end()
+                && !self.at_token(Token::EndOfLineComment)
+                && !self.at_token(Token::RemComment)
+            {
+                self.parse_unparenthesized_arguments(false);
+            }
+            return;
+        }
     }
 
     /// Parse the call target (procedure name with optional member access).

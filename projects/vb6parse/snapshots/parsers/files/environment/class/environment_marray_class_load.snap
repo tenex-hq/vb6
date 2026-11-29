@@ -1,6 +1,5 @@
 ---
 source: projects/vb6parse/tests/files/environment/class.rs
-assertion_line: 1779
 expression: class
 ---
 header:
@@ -32205,8 +32204,6 @@ cst:
                                                                         text: i
                                                           - kind: RightParenthesis
                                                             text: )
-                                                      - kind: CallStatement
-                                                        children:
                                                           - kind: PeriodOperator
                                                             text: "."
                                                           - kind: Identifier
@@ -33687,8 +33684,6 @@ cst:
                                                                         text: i
                                                           - kind: RightParenthesis
                                                             text: )
-                                                      - kind: CallStatement
-                                                        children:
                                                           - kind: PeriodOperator
                                                             text: "."
                                                           - kind: Identifier
@@ -35757,8 +35752,6 @@ cst:
                                                                         text: i
                                                           - kind: RightParenthesis
                                                             text: )
-                                                      - kind: CallStatement
-                                                        children:
                                                           - kind: PeriodOperator
                                                             text: "."
                                                           - kind: Identifier
@@ -38867,8 +38860,6 @@ cst:
                                                             text: i
                                               - kind: RightParenthesis
                                                 text: )
-                                          - kind: CallStatement
-                                            children:
                                               - kind: PeriodOperator
                                                 text: "."
                                               - kind: Identifier
