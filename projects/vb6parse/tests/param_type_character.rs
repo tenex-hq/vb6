@@ -44,7 +44,7 @@ fn return_type_after_suffixed_parameter_parses() {
     assert_eq!(failures.len(), 0);
     let cst = cst_opt.expect("CST should parse");
     let f = cst.find(SyntaxKind::FunctionStatement).expect("function");
-    let kinds: Vec<SyntaxKind> = f.children().iter().map(|c| c.kind()).collect();
+    let kinds: Vec<SyntaxKind> = f.children().iter().map(vb6parse::parsers::CstNode::kind).collect();
     let pl = kinds.iter().position(|k| *k == SyntaxKind::ParameterList).expect("list");
     assert!(kinds[pl + 1..].contains(&SyntaxKind::AsKeyword), "{kinds:?}");
     assert!(!kinds[..pl].contains(&SyntaxKind::Percent) && !kinds[pl + 1..].contains(&SyntaxKind::Percent), "{kinds:?}");
