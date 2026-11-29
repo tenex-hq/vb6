@@ -14924,8 +14924,6 @@ cst:
                                                                     text: LastActive
                                                       - kind: RightParenthesis
                                                         text: )
-                                                  - kind: CallStatement
-                                                    children:
                                                       - kind: PeriodOperator
                                                         text: "."
                                                       - kind: Identifier
@@ -15444,8 +15442,6 @@ cst:
                                                                         text: LastActive
                                                           - kind: RightParenthesis
                                                             text: )
-                                                      - kind: CallStatement
-                                                        children:
                                                           - kind: PeriodOperator
                                                             text: "."
                                                           - kind: Identifier
@@ -17688,8 +17684,6 @@ cst:
                                                             text: LastActive
                                               - kind: RightParenthesis
                                                 text: )
-                                          - kind: CallStatement
-                                            children:
                                               - kind: PeriodOperator
                                                 text: "."
                                               - kind: Identifier
@@ -29190,8 +29184,6 @@ cst:
                                                                                                     text: LastActive
                                                                                       - kind: RightParenthesis
                                                                                         text: )
-                                                                                  - kind: CallStatement
-                                                                                    children:
                                                                                       - kind: PeriodOperator
                                                                                         text: "."
                                                                                       - kind: Identifier
@@ -29504,8 +29496,6 @@ cst:
                                                                                                         text: LastActive
                                                                                           - kind: RightParenthesis
                                                                                             text: )
-                                                                                      - kind: CallStatement
-                                                                                        children:
                                                                                           - kind: PeriodOperator
                                                                                             text: "."
                                                                                           - kind: Identifier
@@ -50100,8 +50090,6 @@ cst:
                                                                                 text: LastActive
                                                                   - kind: RightParenthesis
                                                                     text: )
-                                                              - kind: CallStatement
-                                                                children:
                                                                   - kind: PeriodOperator
                                                                     text: "."
                                                                   - kind: Identifier
@@ -52460,8 +52448,6 @@ cst:
                                                         text: LastActive
                                           - kind: RightParenthesis
                                             text: )
-                                      - kind: CallStatement
-                                        children:
                                           - kind: PeriodOperator
                                             text: "."
                                           - kind: Identifier
@@ -55940,8 +55926,6 @@ cst:
                                                             text: LastActive
                                               - kind: RightParenthesis
                                                 text: )
-                                          - kind: CallStatement
-                                            children:
                                               - kind: PeriodOperator
                                                 text: "."
                                               - kind: Identifier
@@ -61446,8 +61430,6 @@ cst:
                                                                         text: LastActive
                                                           - kind: RightParenthesis
                                                             text: )
-                                                      - kind: CallStatement
-                                                        children:
                                                           - kind: PeriodOperator
                                                             text: "."
                                                           - kind: Identifier
@@ -64140,8 +64122,6 @@ cst:
                                                                         text: LastActive
                                                           - kind: RightParenthesis
                                                             text: )
-                                                      - kind: CallStatement
-                                                        children:
                                                           - kind: PeriodOperator
                                                             text: "."
                                                           - kind: Identifier
@@ -80890,8 +80870,6 @@ cst:
                                                                     text: Value
                                                       - kind: RightParenthesis
                                                         text: )
-                                                  - kind: CallStatement
-                                                    children:
                                                       - kind: PeriodOperator
                                                         text: "."
                                                       - kind: Identifier
@@ -81158,8 +81136,6 @@ cst:
                                                                                     text: Value
                                                                       - kind: RightParenthesis
                                                                         text: )
-                                                                  - kind: CallStatement
-                                                                    children:
                                                                       - kind: PeriodOperator
                                                                         text: "."
                                                                       - kind: Identifier
@@ -81394,8 +81370,6 @@ cst:
                                                                             text: Value
                                                               - kind: RightParenthesis
                                                                 text: )
-                                                          - kind: CallStatement
-                                                            children:
                                                               - kind: PeriodOperator
                                                                 text: "."
                                                               - kind: Identifier
@@ -81494,8 +81468,6 @@ cst:
                                                                                     text: Value
                                                                       - kind: RightParenthesis
                                                                         text: )
-                                                                  - kind: CallStatement
-                                                                    children:
                                                                       - kind: PeriodOperator
                                                                         text: "."
                                                                       - kind: Identifier
@@ -81640,8 +81612,6 @@ cst:
                                                                                     text: Value
                                                                       - kind: RightParenthesis
                                                                         text: )
-                                                                  - kind: CallStatement
-                                                                    children:
                                                                       - kind: PeriodOperator
                                                                         text: "."
                                                                       - kind: Identifier

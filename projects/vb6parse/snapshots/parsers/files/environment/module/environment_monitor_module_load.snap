@@ -1,6 +1,5 @@
 ---
 source: projects/vb6parse/tests/files/environment/module.rs
-assertion_line: 754
 expression: module
 ---
 name: Module9
@@ -3020,14 +3019,14 @@ cst:
                                                 text: n
                                   - kind: RightParenthesis
                                     text: )
-                              - kind: CallStatement
-                                children:
                                   - kind: PeriodOperator
                                     text: "."
                                   - kind: Identifier
                                     text: move
                                   - kind: Whitespace
                                     text: " "
+                              - kind: CallStatement
+                                children:
                                   - kind: PeriodOperator
                                     text: "."
                                   - kind: Identifier

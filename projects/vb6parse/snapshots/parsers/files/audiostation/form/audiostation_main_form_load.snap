@@ -23352,8 +23352,6 @@ cst:
                                                         text: "4"
                                           - kind: RightParenthesis
                                             text: )
-                                      - kind: CallStatement
-                                        children:
                                           - kind: PeriodOperator
                                             text: "."
                                           - kind: Identifier
@@ -23460,8 +23458,6 @@ cst:
                                                             text: NewElementIndex
                                               - kind: RightParenthesis
                                                 text: )
-                                          - kind: CallStatement
-                                            children:
                                               - kind: PeriodOperator
                                                 text: "."
                                               - kind: Identifier

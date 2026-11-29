@@ -10184,8 +10184,6 @@ cst:
                                     text: "2"
                       - kind: RightParenthesis
                         text: )
-                  - kind: CallStatement
-                    children:
                       - kind: PeriodOperator
                         text: "."
                       - kind: Identifier
@@ -10270,8 +10268,6 @@ cst:
                                     text: "3"
                       - kind: RightParenthesis
                         text: )
-                  - kind: CallStatement
-                    children:
                       - kind: PeriodOperator
                         text: "."
                       - kind: Identifier
@@ -10356,8 +10352,6 @@ cst:
                                     text: "4"
                       - kind: RightParenthesis
                         text: )
-                  - kind: CallStatement
-                    children:
                       - kind: PeriodOperator
                         text: "."
                       - kind: Identifier
@@ -10442,8 +10436,6 @@ cst:
                                     text: "5"
                       - kind: RightParenthesis
                         text: )
-                  - kind: CallStatement
-                    children:
                       - kind: PeriodOperator
                         text: "."
                       - kind: Identifier
@@ -10528,8 +10520,6 @@ cst:
                                     text: "6"
                       - kind: RightParenthesis
                         text: )
-                  - kind: CallStatement
-                    children:
                       - kind: PeriodOperator
                         text: "."
                       - kind: Identifier
@@ -10614,8 +10604,6 @@ cst:
                                     text: "7"
                       - kind: RightParenthesis
                         text: )
-                  - kind: CallStatement
-                    children:
                       - kind: PeriodOperator
                         text: "."
                       - kind: Identifier
@@ -10700,8 +10688,6 @@ cst:
                                     text: "8"
                       - kind: RightParenthesis
                         text: )
-                  - kind: CallStatement
-                    children:
                       - kind: PeriodOperator
                         text: "."
                       - kind: Identifier
@@ -10882,8 +10868,6 @@ cst:
                                     text: "1"
                       - kind: RightParenthesis
                         text: )
-                  - kind: CallStatement
-                    children:
                       - kind: PeriodOperator
                         text: "."
                       - kind: Identifier
@@ -11182,8 +11166,6 @@ cst:
                                             text: "0"
                               - kind: RightParenthesis
                                 text: )
-                          - kind: CallStatement
-                            children:
                               - kind: PeriodOperator
                                 text: "."
                               - kind: Identifier
@@ -25936,8 +25918,6 @@ cst:
                                 text: "0"
                   - kind: RightParenthesis
                     text: )
-              - kind: CallStatement
-                children:
                   - kind: PeriodOperator
                     text: "."
                   - kind: Identifier

@@ -7657,8 +7657,6 @@ cst:
                                 text: ctrlName
                   - kind: RightParenthesis
                     text: )
-              - kind: CallStatement
-                children:
                   - kind: PeriodOperator
                     text: "."
                   - kind: Identifier

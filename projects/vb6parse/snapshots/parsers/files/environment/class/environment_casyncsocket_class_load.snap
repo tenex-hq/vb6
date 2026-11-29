@@ -1,6 +1,5 @@
 ---
 source: projects/vb6parse/tests/files/environment/class.rs
-assertion_line: 181
 expression: class
 ---
 header:
@@ -46335,8 +46334,6 @@ cst:
                                                                     text: )
                                                       - kind: RightParenthesis
                                                         text: )
-                                                  - kind: CallStatement
-                                                    children:
                                                       - kind: PeriodOperator
                                                         text: "."
                                                       - kind: Identifier
