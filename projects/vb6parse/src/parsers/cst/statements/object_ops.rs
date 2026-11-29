@@ -24,7 +24,13 @@ impl Parser<'_> {
         self.consume_token(); // With
         self.consume_whitespace();
         self.parse_expression();
-        self.consume_until_after(Token::Newline);
+        self.consume_whitespace();
+        // `With o: .a = 1: End With` on one line: the body starts after the colon.
+        if self.at_token(Token::ColonOperator) {
+            self.consume_token();
+        } else {
+            self.consume_until_after(Token::Newline);
+        }
 
         self.parse_statement_list(|parser| {
             parser.at_token(Token::EndKeyword)
