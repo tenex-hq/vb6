@@ -230,6 +230,17 @@ enum ResourceEntryType {
     Record1ByteHeader,
     Empty,
 }
+
+/// End offset of a record: `start + len`, saturating at `usize::MAX`.
+///
+/// Record sizes are read from 32-bit fields. On a 32-bit target `start + len` can exceed
+/// `usize::MAX` and would wrap around to a small offset, so the scan would jump backwards
+/// and a data slice could end before it starts. A saturated end lies past the end of any
+/// buffer, so the record fails its bounds check as it does on a 64-bit target.
+fn record_end(start: usize, len: usize) -> usize {
+    start.saturating_add(len)
+}
+
 impl FormResourceFile {
     /// Parses a VB6 Form Resource file from an owned byte vector.
     ///
@@ -365,7 +376,7 @@ impl FormResourceFile {
         while offset < buffer.len() {
             match Self::identify_entry(buffer, offset) {
                 Ok(metadata) => {
-                    offset = metadata.offset + metadata.total_size;
+                    offset = record_end(metadata.offset, metadata.total_size);
                     entries.push(metadata);
                 }
                 Err(err) => {
@@ -413,7 +424,7 @@ impl FormResourceFile {
             });
         }
 
-        let total_size = 12 + buffer_size_2;
+        let total_size = record_end(12, buffer_size_2);
 
         Ok(ResourceEntryMetadata {
             offset,
@@ -452,7 +463,7 @@ impl FormResourceFile {
             .try_into()
             .map_err(|_| ErrorKind::Resource(ResourceError::BufferConversionError { offset }))?;
         let record_size = u32::from_le_bytes(size_buffer) as usize;
-        let total_size = 4 + record_size;
+        let total_size = record_end(4, record_size);
 
         Ok(ResourceEntryMetadata {
             offset,
@@ -608,17 +619,19 @@ impl FormResourceFile {
             return Ok(ResourceEntry::Empty { offset });
         }
 
-        // Verify size consistency
-        if buffer_size_2 != buffer_size_1 - 8 {
+        // Verify size consistency. A first size below 8 cannot be consistent; subtracting
+        // would underflow.
+        let expected = buffer_size_1.checked_sub(8);
+        if expected != Some(buffer_size_2) {
             return Err(ErrorKind::Resource(ResourceError::SizeMismatch {
                 offset,
-                expected: buffer_size_1 - 8,
+                expected: expected.unwrap_or(0),
                 actual: buffer_size_2,
             }));
         }
 
         let data_start = offset + 12;
-        let data_end = data_start + buffer_size_2;
+        let data_end = record_end(data_start, buffer_size_2);
 
         if data_end > buffer.len() {
             return Err(ErrorKind::Resource(ResourceError::OffsetOutOfBounds {
@@ -767,7 +780,7 @@ impl FormResourceFile {
         let record_size = u32::from_le_bytes(size_buffer) as usize;
 
         let data_start = offset + 4;
-        let data_end = data_start + record_size;
+        let data_end = record_end(data_start, record_size);
 
         if data_end > buffer.len() {
             return Err(ErrorKind::Resource(ResourceError::OffsetOutOfBounds {
@@ -908,5 +921,39 @@ impl FormResourceFile {
     #[must_use]
     pub fn file_size(&self) -> usize {
         self.buffer.len()
+    }
+}
+
+#[cfg(test)]
+mod record_end_tests {
+    use super::record_end;
+
+    #[test]
+    fn adds_when_the_sum_fits() {
+        assert_eq!(record_end(0x104, 0x100), 0x204);
+    }
+
+    #[test]
+    fn saturates_instead_of_wrapping() {
+        // The sums that wrapped on 32-bit targets, shifted to the top of `usize` so that
+        // they overflow on every target.
+        let near_top = usize::MAX - 0x100;
+        assert_eq!(record_end(near_top, 0xFFFF_FF00), usize::MAX);
+        assert_eq!(record_end(near_top + 4, 0xFFFF_FF00), usize::MAX);
+        assert_eq!(record_end(usize::MAX, 1), usize::MAX);
+    }
+
+    #[test]
+    fn u32_sizes_at_32_bit_offsets() {
+        // On a 32-bit target `usize` is `u32`; this checks the same values as `u32`.
+        let start: u32 = 0x108;
+        let len: u32 = 0xFFFF_FF00;
+        assert_eq!(start.checked_add(len), None, "the sum does not fit 32 bits");
+        assert_eq!(start.saturating_add(len), u32::MAX);
+        let end = record_end(start as usize, len as usize);
+        assert!(
+            end >= u32::MAX as usize,
+            "end {end:#x} must lie past any 32-bit buffer"
+        );
     }
 }
